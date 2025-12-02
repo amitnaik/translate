@@ -1,0 +1,16 @@
+{
+  "name": "marathi-translation-tool",
+  "version": "1.0.0",
+  "description": "A refactored version of the Marathi translation tool with modern web technologies",
+  "main": "refactored_index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": ["translation", "marathi", "javascript", "html", "css"],
+  "author": "Amit Naik, refactored by AI assistant",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

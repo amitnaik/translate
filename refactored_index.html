@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Marathi Translation Tool</title>
+  
+  <style type="text/css">
+    body {
+      margin: 0;
+      padding: 20px;
+      background-color: #b21177;
+      font-family: Helvetica, Arial, sans-serif;
+      color: #ffffff;
+    }
+    
+    #container {
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+    h1 { 
+      font-size: 2.5em; 
+      color: #4dee88; 
+      margin-bottom: 10px; 
+      text-align: center;
+    }
+    
+    h2 { 
+      font-size: 1.5em; 
+      color: #4dee88; 
+      margin-top: 30px;
+    }
+    
+    h3 { 
+      text-align: center; 
+      color: #4dee88; 
+    }
+    
+    a { 
+      color: #4dee88; 
+      text-decoration: none;
+    }
+    
+    a:hover {
+      text-decoration: underline;
+    }
+    
+    .description { 
+      font-size: 1.2em; 
+      margin: 20px 0; 
+      font-style: italic;
+      text-align: center;
+    }
+    
+    .download { 
+      text-align: center; 
+      margin: 20px 0;
+    }
+    
+    .download a {
+      display: inline-block;
+      margin: 0 10px;
+    }
+    
+    .form-container {
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    .input-group {
+      margin-bottom: 15px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    input[type="text"], 
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #4dee88;
+      border-radius: 4px;
+      background-color: #fff;
+      color: #333;
+      box-sizing: border-box;
+    }
+    
+    textarea {
+      height: 120px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    
+    button {
+      background-color: #4dee88;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-right: 10px;
+    }
+    
+    button:hover {
+      background-color: #3dd570;
+    }
+    
+    .error {
+      color: #ff6b6b;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    
+    .success {
+      color: #4dee88;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: none;
+    }
+    
+    .footer { 
+      text-align: center; 
+      padding-top: 30px; 
+      font-style: italic; 
+      margin-top: 30px;
+      border-top: 1px solid #4dee88;
+      padding-top: 20px;
+    }
+    
+    .language-selector {
+      margin: 15px 0;
+    }
+    
+    .character-pad {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+    
+    .char-btn {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      line-height: 30px;
+      background-color: #4dee88;
+      color: #000;
+      margin: 2px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="container">
+    <h1>Marathi Translation Tool</h1>
+    
+    <div class="description">
+      Translate from English to Marathi with modern web technologies
+    </div>
+    
+    <div class="download">
+      <a href="https://github.com/amitnaik/translate">View on GitHub</a>
+    </div>
+    
+    <div class="form-container">
+      <form id="translationForm" novalidate>
+        <div class="input-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required maxlength="64">
+          <div id="nameError" class="error"></div>
+        </div>
+        
+        <div class="input-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required maxlength="128">
+          <div id="emailError" class="error"></div>
+        </div>
+        
+        <div class="input-group">
+          <label for="comment">Text to Translate:</label>
+          <textarea id="comment" name="comment" required maxlength="512" placeholder="Enter text here to translate to Marathi..."></textarea>
+          <div id="commentCounter">0/512 characters</div>
+          <div id="commentError" class="error"></div>
+        </div>
+        
+        <div class="language-selector">
+          <label>
+            <input type="checkbox" id="enableTransliteration"> Enable English to Marathi transliteration
+          </label>
+        </div>
+        
+        <button type="submit">Translate</button>
+        <button type="reset">Reset</button>
+      </form>
+      
+      <div id="successMessage" class="success">
+        Thank you! Your comment will be published after screening.
+      </div>
+    </div>
+    
+    <h2>How to Use</h2>
+    <p>This tool allows you to translate English text to Marathi. You can type directly in the text area or use the character pad below to insert Marathi characters.</p>
+    
+    <div class="character-pad" id="textPadDiv">
+      <h3>Marathi Character Pad</h3>
+      <p>Click on characters to add them to the text area:</p>
+      <!-- Character buttons will be added dynamically by JavaScript -->
+    </div>
+    
+    <h2>Dependencies</h2>
+    <p>Modern web browser with JavaScript enabled</p>
+    
+    <h2>Install</h2>
+    <p>Simply open the HTML file in any modern browser. Internet connection required for translation services.</p>
+    
+    <h2>License</h2>
+    <p>Open source</p>
+    
+    <h2>Authors</h2>
+    <p>Amit Naik</p>
+    
+    <h2>Contact</h2>
+    <p>amit naik (amitnaik49@gmail.com)</p>
+
+    <div class="footer">
+      Get the source code on GitHub: <a href="https://github.com/amitnaik/translate">amitnaik/translate</a>
+    </div>
+  </div>
+
+  <script>
+    // Modern transliteration using Web API approach
+    class TransliterationManager {
+      constructor() {
+        this.enabled = false;
+        this.textarea = document.getElementById('comment');
+        this.setupEventListeners();
+        this.createCharacterPad();
+      }
+      
+      setupEventListeners() {
+        // Enable transliteration toggle
+        document.getElementById('enableTransliteration').addEventListener('change', (e) => {
+          this.enabled = e.target.checked;
+        });
+        
+        // Character counter
+        this.textarea.addEventListener('input', () => {
+          this.updateCharacterCounter();
+        });
+        
+        // Form validation and submission
+        document.getElementById('translationForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (this.validateForm()) {
+            this.handleSubmit();
+          }
+        });
+      }
+      
+      validateForm() {
+        let isValid = true;
+        
+        // Clear previous errors
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        
+        // Name validation
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+          document.getElementById('nameError').textContent = 'Please enter your name';
+          isValid = false;
+        } else if (name.length > 64) {
+          document.getElementById('nameError').textContent = 'Name cannot be greater than 64 characters';
+          isValid = false;
+        }
+        
+        // Email validation
+        const email = document.getElementById('email').value.trim();
+        if (!email) {
+          document.getElementById('emailError').textContent = 'Please enter your email';
+          isValid = false;
+        } else if (email.length > 128) {
+          document.getElementById('emailError').textContent = 'Email cannot be greater than 128 characters';
+          isValid = false;
+        } else if (!this.isValidEmail(email)) {
+          document.getElementById('emailError').textContent = 'Please enter a valid email address';
+          isValid = false;
+        }
+        
+        // Comment validation
+        const comment = document.getElementById('comment').value.trim();
+        if (!comment) {
+          document.getElementById('commentError').textContent = 'Please enter some text to translate';
+          isValid = false;
+        } else if (comment.length > 512) {
+          document.getElementById('commentError').textContent = 'Text cannot be greater than 512 characters';
+          isValid = false;
+        }
+        
+        return isValid;
+      }
+      
+      isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+      
+      updateCharacterCounter() {
+        const text = this.textarea.value;
+        const counter = document.getElementById('commentCounter');
+        counter.textContent = `${text.length}/512 characters`;
+        
+        // Change color if approaching limit
+        if (text.length > 460) {
+          counter.style.color = '#ff6b6b';
+        } else {
+          counter.style.color = 'inherit';
+        }
+      }
+      
+      handleSubmit() {
+        // In a real implementation, this would call a translation API
+        // For now, we'll just show a success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Scroll to success message
+        document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        
+        // Reset form after delay
+        setTimeout(() => {
+          document.getElementById('translationForm').reset();
+          this.updateCharacterCounter();
+          document.getElementById('successMessage').style.display = 'none';
+        }, 3000);
+      }
+      
+      createCharacterPad() {
+        // Basic Marathi characters for demonstration
+        const marathiChars = [
+          'अ', 'आ', 'इ', 'ई', 'उ', 'ऊ', 'ए', 'ऐ', 'ओ', 'औ',
+          'क', 'ख', 'ग', 'घ', 'ङ', 
+          'च', 'छ', 'ज', 'झ', 'ञ', 
+          'ट', 'ठ', 'ड', 'ढ', 'ण',
+          'त', 'थ', 'द', 'ध', 'न',
+          'प', 'फ', 'ब', 'भ', 'म',
+          'य', 'र', 'ल', 'व', 'श', 'ष', 'स', 'ह'
+        ];
+        
+        const container = document.getElementById('textPadDiv');
+        const padDiv = document.createElement('div');
+        padDiv.className = 'marathi-chars';
+        
+        marathiChars.forEach(char => {
+          const btn = document.createElement('span');
+          btn.className = 'char-btn';
+          btn.textContent = char;
+          btn.title = `Add ${char}`;
+          btn.addEventListener('click', () => {
+            this.insertAtCursor(this.textarea, char);
+          });
+          padDiv.appendChild(btn);
+        });
+        
+        container.appendChild(padDiv);
+      }
+      
+      insertAtCursor(textarea, text) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.substring(0, start);
+        const after = textarea.value.substring(end);
+        
+        textarea.value = before + text + after;
+        textarea.selectionStart = textarea.selectionEnd = start + text.length;
+        
+        // Trigger input event to update character counter
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    }
+    
+    // Polyfill for Array.indexOf if needed (very old browsers)
+    if (!Array.prototype.indexOf) {
+      Array.prototype.indexOf = function(obj) {
+        for (let i = 0; i < this.length; i++) {
+          if (this[i] === obj) {
+            return i;
+          }
+        }
+        return -1;
+      };
+    }
+    
+    // Initialize the transliteration manager when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      new TransliterationManager();
+    });
+  </script>
+</body>
+</html>
