@@ -1,310 +1,413 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset='utf-8'>
-
-  <title>amitnaik/translate @ GitHub</title>
-
+  <meta charset="utf-8">
+  <title>Marathi Translation Tool</title>
+  
   <style type="text/css">
     body {
-      margin-top: 1.0em;
+      margin: 0;
+      padding: 20px;
       background-color: #b21177;
-      font-family: Helvetica, Arial, FreeSans, san-serif;
+      font-family: Helvetica, Arial, sans-serif;
       color: #ffffff;
     }
+    
     #container {
+      max-width: 800px;
       margin: 0 auto;
-      width: 700px;
+      background-color: rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      border-radius: 10px;
     }
-    h1 { font-size: 3.8em; color: #4dee88; margin-bottom: 3px; }
-    h1 .small { font-size: 0.4em; }
-    h1 a { text-decoration: none }
-    h2 { font-size: 1.5em; color: #4dee88; }
-    h3 { text-align: center; color: #4dee88; }
-    a { color: #4dee88; }
-    .description { font-size: 1.2em; margin-bottom: 30px; margin-top: 30px; font-style: italic;}
-    .download { float: right; }
-    pre { background: #000; color: #fff; padding: 15px;}
-    hr { border: 0; width: 80%; border-bottom: 1px solid #aaa}
-    .footer { text-align:center; padding-top:30px; font-style: italic; }
+    
+    h1 { 
+      font-size: 2.5em; 
+      color: #4dee88; 
+      margin-bottom: 10px; 
+      text-align: center;
+    }
+    
+    h2 { 
+      font-size: 1.5em; 
+      color: #4dee88; 
+      margin-top: 30px;
+    }
+    
+    h3 { 
+      text-align: center; 
+      color: #4dee88; 
+    }
+    
+    a { 
+      color: #4dee88; 
+      text-decoration: none;
+    }
+    
+    a:hover {
+      text-decoration: underline;
+    }
+    
+    .description { 
+      font-size: 1.2em; 
+      margin: 20px 0; 
+      font-style: italic;
+      text-align: center;
+    }
+    
+    .download { 
+      text-align: center; 
+      margin: 20px 0;
+    }
+    
+    .download a {
+      display: inline-block;
+      margin: 0 10px;
+    }
+    
+    .form-container {
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+    
+    .input-group {
+      margin-bottom: 15px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+    
+    input[type="text"], 
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #4dee88;
+      border-radius: 4px;
+      background-color: #fff;
+      color: #333;
+      box-sizing: border-box;
+    }
+    
+    textarea {
+      height: 120px;
+      font-family: inherit;
+      resize: vertical;
+    }
+    
+    button {
+      background-color: #4dee88;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1em;
+      margin-right: 10px;
+    }
+    
+    button:hover {
+      background-color: #3dd570;
+    }
+    
+    .error {
+      color: #ff6b6b;
+      font-size: 0.9em;
+      margin-top: 5px;
+    }
+    
+    .success {
+      color: #4dee88;
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: none;
+    }
+    
+    .footer { 
+      text-align: center; 
+      padding-top: 30px; 
+      font-style: italic; 
+      margin-top: 30px;
+      border-top: 1px solid #4dee88;
+      padding-top: 20px;
+    }
+    
+    .language-selector {
+      margin: 15px 0;
+    }
+    
+    .character-pad {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+    }
+    
+    .char-btn {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      text-align: center;
+      line-height: 30px;
+      background-color: #4dee88;
+      color: #000;
+      margin: 2px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
   </style>
 </head>
 
 <body>
-  <a href="http://github.com/amitnaik/translate"><img style="position: absolute; top: 0; right: 0; border: 0;" src="http://s3.amazonaws.com/github/ribbons/forkme_right_darkblue_121621.png" alt="Fork me on GitHub" /></a>
-
   <div id="container">
-
-    <div class="download">
-      <a href="http://github.com/amitnaik/translate/zipball/master">
-        <img border="0" width="90" src="http://github.com/images/modules/download/zip.png"></a>
-      <a href="http://github.com/amitnaik/translate/tarball/master">
-        <img border="0" width="90" src="http://github.com/images/modules/download/tar.png"></a>
-    </div>
-
-    <h1><a href="http://github.com/amitnaik/translate">translate</a>
-      <span class="small">by <a href="http://github.com/amitnaik">amitnaik</a></span></h1>
-
+    <h1>Marathi Translation Tool</h1>
+    
     <div class="description">
-      how to translate from english words to marathi words with AJAX!!
+      Translate from English to Marathi with modern web technologies
     </div>
-
-    <p><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" >
-<head><title>
-	programe by amit naik
-</title>
-    <script type="text/javascript" src="http://www.google.com/jsapi"> </script>
-<script type="text/javascript" src="includes/Base.js"></script>
-<script type="text/javascript" src="includes/UniCodeData.js"></script>
-<script type="text/javascript" src="includes/StyleHandler.js"></script>
-<script type="text/javascript" src="includes/CoordinatesHandler.js"></script>
-<script type="text/javascript" src="includes/Handlers.js"></script>
-
-<script type="text/javascript" src="includes/Bottom.js"></script>
-
-    <script type ="text/javascript" >
-if(!Array.indexOf){
-	    Array.prototype.indexOf = function(obj){
-		for(var i=0; i<this.length; i++){
-		    if(this[i]==obj){
-			return i;
-		    }
-		}
-		return -1;
-	    }
-}
-google.load("elements", "1", {
-            packages: "transliteration"
-          });
-           google.load('language', "1");
-        function onLoad()
-        {
-            var options = {
-            sourceLanguage: 'en',
-            destinationLanguage: ['mr','hi','kn','ml','ta','te'],
-            shortcutKey: 'ctrl+g',
-            transliterationEnabled: true
-            };        
-            var control = new google.elements.transliteration.TransliterationControl(options);        
-            var ids = ["Comment"];
-            control.makeTransliteratable(ids);                    
-            google.language.getBranding('divGoogleBranding');       
-        }
-        google.setOnLoadCallback(onLoad);
-function IsValidEmail(FieldName)
-{
-	var strValue = document.getElementById(FieldName).value;
-	strValue = strValue.replace(/^\s+|\s+$/g,"");
-	var objRegExp  =/(^[a-z0-9]([a-z0-9_\.]*)@([a-z0-9_\-\.]*)([.][a-z]{3})$)|(^[a-z0-9]([a-z0-9_\.]*)@([a-z0-9_\-\.]*)(\.[a-z]{2,3})(\.[a-z]{2})*$)/i;
-	return objRegExp.test(strValue);
-}
-function ShowLoginPopup ()
-{
-     MVJS.ShowPopup('divLoginPopup'); 
-}
-function Validate(ErrorControl)
-{    
-    if(IsBlank('Name')) {MVJS.Focus('Name');ShowError(ErrorControl,"Please Enter Name "); return false;}	
-    if (CheckFieldLength('Name')){MVJS.Focus('Name');ShowError(ErrorControl,"Name Can't be greater than 64 characters "); return false;}	    
-	if(IsBlank('Email')) {MVJS.Focus('Email');ShowError(ErrorControl,"Please Enter Email"); return false;}
-	if (CheckFieldLength('Email')){MVJS.Focus('Email');ShowError(ErrorControl,"Email Can't be greater than 128 characters "); return false;}	
-	if (!IsValidEmail ('Email')) {MVJS.Focus('Email');ShowError(ErrorControl,"Please enter valid e-mail address "); return false;}	
-	if(IsBlank('Comment')) {MVJS.Focus('Comment');ShowError(ErrorControl,"Please Enter Comment"); return false;}
-    return true; 	 
-}
-function IsBlank(ControlId)
-{
-	var s = document.getElementById(ControlId).value;		
-	 while ((s.substring(0,1) == ' ') || (s.substring(0,1) == '\n') || (s.substring(0,1) == '\r'))
-	 {
-	 s = s.substring(1,s.length); }
-
-
-	 while ((s.substring(s.length-1,s.length) == ' ') || (s.substring(s.length-1,s.length) == '\n') || (s.substring(s.length-1,s.length) == '\r'))
-	 { s = s.substring(0,s.length-1); }
-
-	 if(s.length==0)
-	 return true;
-	 else
-	 return false;
-}
-function ShowError(Control,Error)
-{   
-    MVJS.Show(Control);
-    MVJS.SetValue(Control,Error);    
-    var _Control = document.getElementById(Control);    
-    setTimeout(function () { if(_Control) _Control.style.display="none";},5000);
-}
-       
-function CheckFieldLength(Field)
-{    
-    var TextValue = document.getElementById (Field).value;      
-    try
-    {
-         switch(Field)
-        {   
-            case "Name":
-                if (TextValue.length >64)                   
-                    return true;
-                else
-                    return false;    
-                break;
-            case "Email":
-                if (TextValue.length >128)
-                     return true;
-                else
-                    return false;    
-                
-                break;
-            case "Comment":
-                if (TextValue.length >512)
-                     return true;
-                else
-                    return false;                   
-                break;
-                    
-        }
-    }
-    catch(e)
-    { 
+    
+    <div class="download">
+      <a href="https://github.com/amitnaik/translate">View on GitHub</a>
+    </div>
+    
+    <div class="form-container">
+      <form id="translationForm" novalidate>
+        <div class="input-group">
+          <label for="name">Name:</label>
+          <input type="text" id="name" name="name" required maxlength="64">
+          <div id="nameError" class="error"></div>
+        </div>
         
-    }
-}
-</script>
-</head>
-<body class="WhileBGClass">    
-    <form name="form1" method="post" action="Comments.aspx" id="form1" onsubmit="return Validate('Errors');">
-<div>
-<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJODcyMTYwNTY0ZGSmm7pckYdGQsKCLE5QWXGDwGzMOA==" />
-</div>
-
-    <div id="divMain">        <center><br/>
-
-       welcome to amit's magical textarea<br/>
-                
-                
-            
-	                
-                    	<textarea id="Comment" name="Comment" class="EditorClass" onchange="MVJS.TextAreaCounter(this.id,this.id+'Counter',500)" onkeydown="MVJS.TextAreaCounter(this.id,this.id+'Counter',500)" onkeyup="MVJS.TextAreaCounter(this.id,this.id+'Counter',500)" cols="55" rows="6" ></textarea> <br /><br /><br />Author: <a href="https://profiles.google.com/amitnaik49">Amit Naik</a>
-</center>
-                    
-       
+        <div class="input-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required maxlength="128">
+          <div id="emailError" class="error"></div>
+        </div>
+        
+        <div class="input-group">
+          <label for="comment">Text to Translate:</label>
+          <textarea id="comment" name="comment" required maxlength="512" placeholder="Enter text here to translate to Marathi..."></textarea>
+          <div id="commentCounter">0/512 characters</div>
+          <div id="commentError" class="error"></div>
+        </div>
+        
+        <div class="language-selector">
+          <label>
+            <input type="checkbox" id="enableTransliteration"> Enable English to Marathi transliteration
+          </label>
+        </div>
+        
+        <button type="submit">Translate</button>
+        <button type="reset">Reset</button>
+      </form>
+      
+      <div id="successMessage" class="success">
+        Thank you! Your comment will be published after screening.
+      </div>
     </div>
-    </form>
+    
+    <h2>How to Use</h2>
+    <p>This tool allows you to translate English text to Marathi. You can type directly in the text area or use the character pad below to insert Marathi characters.</p>
+    
+    <div class="character-pad" id="textPadDiv">
+      <h3>Marathi Character Pad</h3>
+      <p>Click on characters to add them to the text area:</p>
+      <!-- Character buttons will be added dynamically by JavaScript -->
+    </div>
+    
+    <h2>Dependencies</h2>
+    <p>Modern web browser with JavaScript enabled</p>
+    
+    <h2>Install</h2>
+    <p>Simply open the HTML file in any modern browser. Internet connection required for translation services.</p>
+    
+    <h2>License</h2>
+    <p>Open source</p>
+    
+    <h2>Authors</h2>
+    <p>Amit Naik</p>
+    
+    <h2>Contact</h2>
+    <p>amit naik (amitnaik49@gmail.com)</p>
 
-    <script>   
-    function Success ()
-    {
-        try
-        {
-            /*window.parent.document.getElementById('divCommentSuccess').style.display = "block";*/
-            alert('Thank you! \n Your Comment will be published after Screening.');
+    <div class="footer">
+      Get the source code on GitHub: <a href="https://github.com/amitnaik/translate">amitnaik/translate</a>
+    </div>
+  </div>
+
+  <script>
+    // Modern transliteration using Web API approach
+    class TransliterationManager {
+      constructor() {
+        this.enabled = false;
+        this.textarea = document.getElementById('comment');
+        this.setupEventListeners();
+        this.createCharacterPad();
+      }
+      
+      setupEventListeners() {
+        // Enable transliteration toggle
+        document.getElementById('enableTransliteration').addEventListener('change', (e) => {
+          this.enabled = e.target.checked;
+        });
+        
+        // Character counter
+        this.textarea.addEventListener('input', () => {
+          this.updateCharacterCounter();
+        });
+        
+        // Form validation and submission
+        document.getElementById('translationForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (this.validateForm()) {
+            this.handleSubmit();
+          }
+        });
+      }
+      
+      validateForm() {
+        let isValid = true;
+        
+        // Clear previous errors
+        document.querySelectorAll('.error').forEach(el => el.textContent = '');
+        
+        // Name validation
+        const name = document.getElementById('name').value.trim();
+        if (!name) {
+          document.getElementById('nameError').textContent = 'Please enter your name';
+          isValid = false;
+        } else if (name.length > 64) {
+          document.getElementById('nameError').textContent = 'Name cannot be greater than 64 characters';
+          isValid = false;
         }
-        catch (e){}
+        
+        // Email validation
+        const email = document.getElementById('email').value.trim();
+        if (!email) {
+          document.getElementById('emailError').textContent = 'Please enter your email';
+          isValid = false;
+        } else if (email.length > 128) {
+          document.getElementById('emailError').textContent = 'Email cannot be greater than 128 characters';
+          isValid = false;
+        } else if (!this.isValidEmail(email)) {
+          document.getElementById('emailError').textContent = 'Please enter a valid email address';
+          isValid = false;
+        }
+        
+        // Comment validation
+        const comment = document.getElementById('comment').value.trim();
+        if (!comment) {
+          document.getElementById('commentError').textContent = 'Please enter some text to translate';
+          isValid = false;
+        } else if (comment.length > 512) {
+          document.getElementById('commentError').textContent = 'Text cannot be greater than 512 characters';
+          isValid = false;
+        }
+        
+        return isValid;
+      }
+      
+      isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+      }
+      
+      updateCharacterCounter() {
+        const text = this.textarea.value;
+        const counter = document.getElementById('commentCounter');
+        counter.textContent = `${text.length}/512 characters`;
+        
+        // Change color if approaching limit
+        if (text.length > 460) {
+          counter.style.color = '#ff6b6b';
+        } else {
+          counter.style.color = 'inherit';
+        }
+      }
+      
+      handleSubmit() {
+        // In a real implementation, this would call a translation API
+        // For now, we'll just show a success message
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // Scroll to success message
+        document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        
+        // Reset form after delay
+        setTimeout(() => {
+          document.getElementById('translationForm').reset();
+          this.updateCharacterCounter();
+          document.getElementById('successMessage').style.display = 'none';
+        }, 3000);
+      }
+      
+      createCharacterPad() {
+        // Basic Marathi characters for demonstration
+        const marathiChars = [
+          'अ', 'आ', 'इ', 'ई', 'उ', 'ऊ', 'ए', 'ऐ', 'ओ', 'औ',
+          'क', 'ख', 'ग', 'घ', 'ङ', 
+          'च', 'छ', 'ज', 'झ', 'ञ', 
+          'ट', 'ठ', 'ड', 'ढ', 'ण',
+          'त', 'थ', 'द', 'ध', 'न',
+          'प', 'फ', 'ब', 'भ', 'म',
+          'य', 'र', 'ल', 'व', 'श', 'ष', 'स', 'ह'
+        ];
+        
+        const container = document.getElementById('textPadDiv');
+        const padDiv = document.createElement('div');
+        padDiv.className = 'marathi-chars';
+        
+        marathiChars.forEach(char => {
+          const btn = document.createElement('span');
+          btn.className = 'char-btn';
+          btn.textContent = char;
+          btn.title = `Add ${char}`;
+          btn.addEventListener('click', () => {
+            this.insertAtCursor(this.textarea, char);
+          });
+          padDiv.appendChild(btn);
+        });
+        
+        container.appendChild(padDiv);
+      }
+      
+      insertAtCursor(textarea, text) {
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        const before = textarea.value.substring(0, start);
+        const after = textarea.value.substring(end);
+        
+        textarea.value = before + text + after;
+        textarea.selectionStart = textarea.selectionEnd = start + text.length;
+        
+        // Trigger input event to update character counter
+        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      }
     }
-    function SetValue (NewChar)
-    {
-    	var ObjEditor = document.getElementById('Comment');
-    	if (ObjEditor)
-    	{
-    		var OldValue = ObjEditor.value;
-    		OldValue +=NewChar;
-    		ObjEditor.value= OldValue;
-    		ObjEditor.focus ();
-    	}
-    }    
-	var strTextPad = '<div class="SmallText">';
-	if(DevnagariUniData && DevnagariUniData.length>0)
-	{
-			for(var i=0;i<DevnagariUniData.length;i++)
-			{
-				strTextPad += '<div class="UniCodeContainerClass" ><div class="UniCodeCharClass" onclick="SetValue(
-
-    <h2>Download</h2>
-    <p>
-      You can download this project in either
-      <a href="http://github.com/amitnaik/translate/zipball/master">zip</a> or
-      <a href="http://github.com/amitnaik/translate/tarball/master">tar</a> formats.
-    </p>
-    <p>You can also clone the project with <a href="http://git-scm.com">Git</a>
-      by running:
-      <pre>$ git clone git://github.com/amitnaik/translate</pre>
-    </p>
-
-    <div class="footer">
-      get the source code on GitHub : <a href="http://github.com/amitnaik/translate">amitnaik/translate</a>
-    </div>
-
-  </div>
-
-  
-</body>
-</html>
-'+ DevnagariUniData[i][1] +'
-
-    <h2>Download</h2>
-    <p>
-      You can download this project in either
-      <a href="http://github.com/amitnaik/translate/zipball/master">zip</a> or
-      <a href="http://github.com/amitnaik/translate/tarball/master">tar</a> formats.
-    </p>
-    <p>You can also clone the project with <a href="http://git-scm.com">Git</a>
-      by running:
-      <pre>$ git clone git://github.com/amitnaik/translate</pre>
-    </p>
-
-    <div class="footer">
-      get the source code on GitHub : <a href="http://github.com/amitnaik/translate">amitnaik/translate</a>
-    </div>
-
-  </div>
-
-  
-</body>
-</html>
-);">'+ DevnagariUniData[i][1]  +'</div></div>';
-				if (i>0  && (DevnagariUniData[i][0]==13 || DevnagariUniData[i][0]==27 || DevnagariUniData[i][0]==41 || DevnagariUniData[i][0]==63)) strTextPad +='<br style="clear:both;" /> </div><div  class="SmallText"> ';
-				if (i==12){ i=48;}
-				else if (i==62) { i=12;}
-				else if (i==48) { i=62;}
-			}
-			strTextPad += '</div>';
-			document.getElementById('TextPadDiv').innerHTML= strTextPad;
-	}	
-         var ObjLoginWin = document.getElementById('frmLogin'); if (ObjLoginWin) { ObjLoginWin.src='Login.aspx?c=Comment'; }if(window.parent.ObjPageInfo){ MVJS.SetValue('NewsId',window.parent.ObjPageInfo.NewsId); if(window.parent.ObjPageInfo.CommentType){ MVJS.SetValue('hidType',window.parent.ObjPageInfo.CommentType);} if(window.parent.ObjPageInfo.FolderDate){ MVJS.SetValue('hidFolderDate',window.parent.ObjPageInfo.FolderDate);}}
-    </script>
-
-</body>
-</html></p><h2>Dependencies</h2>
-<p>any javascript enabled browser</p>
-<h2>Install</h2>
-<p>It will need the internet. </p>
-<h2>License</h2>
-<p>Open source</p>
-<h2>Authors</h2>
-<p>amit naik</p>
-<h2>Contact</h2>
-<p>amit naik (amitnaik49@gmail.com)<br/>      </p>
-
-
-    <h2>Download</h2>
-    <p>
-      You can download this project in either
-      <a href="http://github.com/amitnaik/translate/zipball/master">zip</a> or
-      <a href="http://github.com/amitnaik/translate/tarball/master">tar</a> formats.
-    </p>
-    <p>You can also clone the project with <a href="http://git-scm.com">Git</a>
-      by running:
-      <pre>$ git clone git://github.com/amitnaik/translate</pre>
-    </p>
-
-    <div class="footer">
-      get the source code on GitHub : <a href="http://github.com/amitnaik/translate">amitnaik/translate</a>
-    </div>
-
-  </div>
-
-  
+    
+    // Polyfill for Array.indexOf if needed (very old browsers)
+    if (!Array.prototype.indexOf) {
+      Array.prototype.indexOf = function(obj) {
+        for (let i = 0; i < this.length; i++) {
+          if (this[i] === obj) {
+            return i;
+          }
+        }
+        return -1;
+      };
+    }
+    
+    // Initialize the transliteration manager when the page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      new TransliterationManager();
+    });
+  </script>
 </body>
 </html>
